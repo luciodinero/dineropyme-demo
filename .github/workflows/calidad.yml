@@ -1,0 +1,22 @@
+# Calidad: regla de comentarios, en Linux.
+# Se lanza en cada PR, en cada push a main y a mano (Actions -> Calidad -> Run workflow).
+name: Calidad
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: calidad-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  calidad:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/revisar-comentarios.mjs
+
